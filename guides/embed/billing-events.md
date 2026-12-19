@@ -120,10 +120,10 @@ with a different payload — is a no-op:
 
 Observed with the Hono example: sending `evt_demo_1` twice (second time
 downgrading to free) returned `duplicate: true` and the subject stayed on
-pro/active. Note the replay response's `subjectId` echoes the event's
-`subjectId` when one was sent, and is `null` for alias-targeted replays —
-don't rely on it to learn which subject the original event touched; use
-the result of the first delivery.
+pro/active. The replay response's `subjectId` echoes the event's
+`subjectId` when one was sent, and otherwise resolves it from the event's
+aliases (it is `null` only when no alias resolves) — so it still tells you
+which subject the event concerns.
 
 ## Strict rejection: unknown plans and features fail the whole event
 

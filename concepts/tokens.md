@@ -39,7 +39,7 @@ matters (see lifetimes below).
 | `sub`           | The subject's canonical `sub_…` id                            |
 | `feature`       | Feature key that was checked                                   |
 | `allowed`       | The judgment                                                     |
-| `plan`          | Subject's stored plan slug at mint time                        |
+| `plan`          | Effective plan used for judgment (status-selected), not the raw stored slug |
 | `reason`        | Machine-readable reason (see [Errors and reasons](/reference/errors-and-reasons)) |
 | `limit`         | Winning rule's limit, or `null`/absent when unlimited          |
 | `iss`           | Your configured `issuer`                                       |

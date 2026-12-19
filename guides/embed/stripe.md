@@ -103,7 +103,7 @@ regardless of the map.
 | `customer.subscription.created/updated` | Status per subscription state below; plan from `priceIdToPlan`          |
 | `customer.subscription.deleted`         | `plan: "free"`, `status: "free"`, period/grace dates cleared            |
 | `invoice.payment_failed`                | `status: "grace"`, `graceEndsAt` = now + `graceDays` (default 3 days)   |
-| `checkout.session.completed`            | Linking-only: aliases/`subjectId` with `status: "free"`, no plan        |
+| `checkout.session.completed`            | Linking-only: aliases/`subjectId`, **no `status`**, no plan             |
 | anything else                           | Ignored (`{ received: true, ignored: true, type }`)                     |
 
 Subscription states map as follows (from the plugin's mapper):
@@ -115,15 +115,16 @@ Subscription states map as follows (from the plugin's mapper):
 | `active` + `cancel_at_period_end` | `canceling`, `periodEndsAt` = current period end |
 | `past_due` / `unpaid`     | `past_due`                                |
 | `canceled` / `incomplete_expired` | `free` (and plan forced to `free`)  |
-| other states              | `active` (mapper fallback)                |
+| other states (e.g. `incomplete`, `paused`) | `free` — fails closed; never grants paid access on an unrecognized state |
 
 Remember status only *selects* the effective plan
 ([Rules, status, and caps](/concepts/rules-and-status)): a
 `grace` subject with a future `graceEndsAt` is still judged against its
 paid plan, and `past_due` subjects fall back to the default plan unless
 a direct/force rule applies. A `checkout.session.completed` event only
-links identities — the entitlement upgrade arrives with the subscription
-events that follow it.
+links identities and sends no `status` — the entitlement upgrade arrives
+with the subscription events that follow it, and an out-of-order checkout
+delivery can never downgrade an already-active subscriber.
 
 ## Responses and errors
 

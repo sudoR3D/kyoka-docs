@@ -72,9 +72,12 @@ Consequences worth internalizing:
   unless a direct or force rule says otherwise. Explicit rules *can*
   enable features beyond the default plan on non-entitled subjects;
   there is no hard status deny.
-- `check`'s result field `plan` is the subject's **stored** plan slug;
-  the `reason` encodes the *effective* plan actually consulted
-  (e.g. `plan: "pro"`, `status: "past_due"`, `reason: "plan:free"`).
+- `check`'s result field `plan` (and the JWT `plan` claim) is the
+  **effective** plan actually consulted, selected by status: a
+  `past_due` pro subject reports `plan: "free"` with
+  `reason: "plan:free"`. The `reason` names the deciding layer
+  (`force`, `direct`, `plan:<slug>`, …). The subject's raw stored slug
+  stays visible in the admin subject view (`view.subject.planSlug`).
 - If judgment reaches the plan step and the effective slug doesn't exist
   as a plan, the answer is deny with reason `unknown_plan:<slug>` — but
   only at that step. A force or direct rule above it still decides. That

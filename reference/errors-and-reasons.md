@@ -22,6 +22,7 @@ in-process (`SubjectNotFoundError`, `AliasConflictError`,
 | `invalid_input`      | 400  | Malformed aliases/events; invalid rule shapes (empty `{}`, bad limits); unknown `plan` slug; references to unknown/deprecated/removed feature keys in writes (plans, events, overrides); `features`+`unsetFeatures` conflicts |
 | `alias_conflict`     | 409  | An alias, or a set of aliases spanning subjects, already belongs to another subject (`ensure`, events, `aliases.add`) |
 | `plans_not_configured` | 503 | `check` reaches an empty plan store (no plans at all in `database` mode, or empty `plans` in config mode) |
+| `plan_store_config`   | 400  | Admin plan/feature mutation attempted in `config` planStore mode (read-only) |
 | `jwks_not_configured` | 503 | `GET …/jwks` when no issuer/private key is configured                    |
 
 Route-level handler codes, all `400` unless noted: `invalid_json`
@@ -30,8 +31,8 @@ Route-level handler codes, all `400` unless noted: `invalid_json`
 `subject_kind_value_required`, `kind_value_required`, `not_found`
 (404: unknown path or missing admin plan/subject), plus family fallbacks
 `check_failed`/`ensure_failed` (500), `event_failed` and `admin_failed`
-(400 — including config-mode plan/feature mutations, which reject as
-`admin_failed` with the `planStore "database"` message). The Stripe
+(400). Config-mode plan/feature mutations reject as `400 plan_store_config`
+(typed; the message still names `planStore "database"`). The Stripe
 plugin adds `missing_signature` and `invalid_signature` (400).
 
 Typical bodies (presence of `message` varies by route — key off
@@ -76,10 +77,11 @@ appears when an explicit rule above the plan step exists — see
 
 ## Changelog pointer
 
-Current published line: `@kyoka-js/kyoka` **0.3.0**,
-`@kyoka-js/stripe` **0.3.0**, `@kyoka-js/client` **0.2.0**. The 0.3.0
-"core reset" (seeded catalog + strict writes, direct/force rules,
-status-selects-plan, partial atomic billing events) is recorded in
+Current published line: `@kyoka-js/kyoka` **0.3.1**,
+`@kyoka-js/stripe` **0.3.1**, `@kyoka-js/client` **0.2.0**. The 0.3.x
+line (0.3.0 "core reset": seeded catalog + strict writes, direct/force
+rules, status-selects-plan, partial atomic billing events; 0.3.1: the
+five mismatch fixes, incl. `plan_store_config`) is recorded in
 [DECISIONS.md](https://github.com/sudoR3D/kyoka/blob/main/DECISIONS.md)
 in the OSS repo, with schema changes in
 [SCHEMA.md](https://github.com/sudoR3D/kyoka/blob/main/SCHEMA.md).

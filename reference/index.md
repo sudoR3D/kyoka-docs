@@ -29,13 +29,28 @@ page here and a contract disagree, the contract wins.
 
 | Package             | Version | Purpose                                             |
 |---------------------|---------|-----------------------------------------------------|
-| `@kyoka-js/kyoka`   | 0.3.0   | Core entitlements library (`can()` → JSON + signed ES256 JWT) |
-| `@kyoka-js/stripe`  | 0.3.0   | Stripe webhook plugin (`POST /webhooks/stripe`)    |
+| `@kyoka-js/kyoka`   | 0.3.1   | Core entitlements library (`can()` → JSON + signed ES256 JWT) |
+| `@kyoka-js/stripe`  | 0.3.1   | Stripe webhook plugin (`POST /webhooks/stripe`)    |
 | `@kyoka-js/client`  | 0.2.0   | Typed HTTP client + token verification              |
 
 All three require Node 22+ (Bun works too) and are MIT-licensed. The
 core also publishes subpath adapters: `@kyoka-js/kyoka/adapters/pg` and
 `@kyoka-js/kyoka/adapters/memory`.
+
+## Changelog pointer — 0.3.1 fixes
+
+Version **0.3.1** (core + Stripe plugin) fixes five mismatches:
+
+- `check`'s `plan` field (and JWT claim) reports the **effective** plan
+  used for judgment, not the raw stored slug.
+- Duplicate billing-event replays still report the subject: an explicit
+  `subjectId` is echoed, otherwise it is resolved from the aliases.
+- Config-mode admin mutations return a typed `400 plan_store_config`
+  instead of generic `admin_failed`.
+- `checkout.session.completed` is linking-only (sends no `status`), so an
+  out-of-order delivery can never downgrade an active subscriber.
+- Unknown Stripe subscription states fail closed to `free` instead of
+  `active`.
 
 ## Changelog pointer — 0.3.0 "core reset"
 

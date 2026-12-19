@@ -67,8 +67,8 @@ Three ideas do most of the work:
 
 ## Packages
 
-- `@kyoka-js/kyoka` **0.3.0** — the core library described here.
-- `@kyoka-js/stripe` **0.3.0** — the Stripe webhook plugin.
+- `@kyoka-js/kyoka` **0.3.1** — the core library described here.
+- `@kyoka-js/stripe` **0.3.1** — the Stripe webhook plugin.
 - `@kyoka-js/client` **0.2.0** — a typed HTTP client for calling a Kyoka
   HTTP surface (your own mount or hosted Kyoka) from a separate process.
 

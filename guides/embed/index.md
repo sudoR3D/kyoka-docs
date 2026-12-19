@@ -15,7 +15,7 @@ example. Every command and response below was executed against that
 example; generated ids, timestamps, and tokens will differ on your run.
 
 Requirements: Node 22+ (or Bun), and a TypeScript ESM app. The core
-packages are `@kyoka-js/kyoka` 0.3.0 and `@kyoka-js/stripe` 0.3.0.
+packages are `@kyoka-js/kyoka` 0.3.1 and `@kyoka-js/stripe` 0.3.1.
 
 ## 1. Install
 
