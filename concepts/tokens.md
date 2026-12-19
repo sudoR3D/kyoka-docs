@@ -40,7 +40,7 @@ matters (see lifetimes below).
 | `feature`       | Feature key that was checked                                   |
 | `allowed`       | The judgment                                                     |
 | `plan`          | Subject's stored plan slug at mint time                        |
-| `reason`        | Machine-readable reason (see [Errors and reasons](/reference/errors-and-reasons/)) |
+| `reason`        | Machine-readable reason (see [Errors and reasons](/reference/errors-and-reasons)) |
 | `limit`         | Winning rule's limit, or `null`/absent when unlimited          |
 | `iss`           | Your configured `issuer`                                       |
 | `iat` / `exp`   | Issued-at / expiry (default TTL 1 hour, `tokenTtlSeconds`)     |

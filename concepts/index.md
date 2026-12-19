@@ -45,7 +45,7 @@ Three ideas do most of the work:
 - **The highest present rule wins entirely.** Rules are never merged
   across layers: if a direct rule caps a feature at 2, a plan that allows
   it unlimited does not soften that cap. See
-  [Rules, status, and caps](/concepts/rules-and-status/).
+  [Rules, status, and caps](/concepts/rules-and-status).
 - **Billing status selects a plan; it is not a hard gate.** An entitled
   subject is judged against its own plan; everyone else against your
   `defaultPlan`. An explicit direct or force rule can still allow a
@@ -54,15 +54,15 @@ Three ideas do most of the work:
 
 ## Page map
 
-- [Subjects and aliases](/concepts/subjects/) — who a subject is, how your app's
+- [Subjects and aliases](/concepts/subjects) — who a subject is, how your app's
   user ids bridge to Kyoka's `sub_…` ids, and how alias conflicts fail.
-- [Plans and the feature catalog](/concepts/plans-and-features/) — the plan
+- [Plans and the feature catalog](/concepts/plans-and-features) — the plan
   templates, the seeded catalog, strict writes, and `config` vs
   `database` plan stores.
-- [Rules, status, and caps](/concepts/rules-and-status/) — direct vs force
+- [Rules, status, and caps](/concepts/rules-and-status) — direct vs force
   rules, judgment precedence, status → effective plan, usage caps, and
   idempotency.
-- [Tokens: JWT and JWKS](/concepts/tokens/) — what `check` signs, how to verify
+- [Tokens: JWT and JWKS](/concepts/tokens) — what `check` signs, how to verify
   it without any Kyoka secret, and the token-less mode.
 
 ## Packages

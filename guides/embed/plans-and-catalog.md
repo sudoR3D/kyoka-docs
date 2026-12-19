@@ -8,7 +8,7 @@ description: Config vs database plan stores, deriving vs seeding the feature cat
 Kyoka plans live in exactly one of two stores — `config` XOR `database`,
 never hybrid. This page covers both, and the feature-catalog rules that
 differ between them. Concepts first:
-[Plans and the feature catalog](/concepts/plans-and-features/).
+[Plans and the feature catalog](/concepts/plans-and-features).
 
 ## Config mode: plans in code
 
@@ -129,11 +129,11 @@ than erroring.
 
 Either way, rule values normalize identically (shorthand `true`/`5`/
 `false`/`{limit}` → `{ enabled, limit }`); see
-[Plans and the feature catalog](/concepts/plans-and-features/).
+[Plans and the feature catalog](/concepts/plans-and-features).
 
 HTTP equivalents (`GET|PUT|POST|DELETE /v1/admin/features…`,
 `…/admin/plans…`, `POST /v1/admin/features/seed`) are in the
-[HTTP reference](/reference/http-api/). Normative catalog rules:
+[HTTP reference](/reference/http-api). Normative catalog rules:
 [API_CONTRACT.md](https://github.com/sudoR3D/kyoka/blob/main/API_CONTRACT.md)
 ("Features (catalog)") and
 [SCHEMA.md](https://github.com/sudoR3D/kyoka/blob/main/SCHEMA.md).

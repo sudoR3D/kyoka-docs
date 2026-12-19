@@ -10,11 +10,11 @@ over direct rules and plans. It never touches plan slugs, billing status,
 or direct rules — and billing events never touch force rules. Force
 writes require the feature to exist in the catalog as `active` (in
 database mode: seed first — see
-[Plans and catalog seeding](/guides/embed/plans-and-catalog/)).
+[Plans and catalog seeding](/guides/embed/plans-and-catalog)).
 
 In-process this is `entitlements.api.subjects.*` and
 `entitlements.api.aliases.*`; over HTTP it is the `/v1/admin/…` routes.
-Same behavior either way — see the [HTTP reference](/reference/http-api/).
+Same behavior either way — see the [HTTP reference](/reference/http-api).
 
 ## Setting a force override
 
@@ -111,4 +111,4 @@ await entitlements.api.aliases.remove({ kind: "stripe", value: "cus_ada" });
 `aliases.add` never creates subjects. Removing the alias a user signed
 in with can orphan them from `check`-by-alias — the `sub_…` id still
 resolves, but plan for re-linking via `subjects.ensure`
-([Subjects and aliases](/concepts/subjects/)).
+([Subjects and aliases](/concepts/subjects)).

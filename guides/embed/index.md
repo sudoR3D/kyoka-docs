@@ -196,18 +196,18 @@ curl -s http://localhost:8787/api/kyoka/v1/jwks | jq '.keys[0] | {kid, alg, kty,
 Prefer calling over HTTP from another process? `@kyoka-js/client`
 (0.2.0) wraps the same calls: `createClient({ baseUrl })`, then
 `client.check(…)`, `client.subjects.ensure(…)`, `client.verify(token, issuer)`.
-See the [reference](/reference/in-process-api/).
+See the [reference](/reference/in-process-api).
 
 ## Where to next
 
-- [Plans and catalog seeding](/guides/embed/plans-and-catalog/) — `config` vs
+- [Plans and catalog seeding](/guides/embed/plans-and-catalog) — `config` vs
   `database` stores; seed-first under strict writes.
-- [Billing events](/guides/embed/billing-events/) — partial updates,
+- [Billing events](/guides/embed/billing-events) — partial updates,
   `features`/`unsetFeatures`, idempotency.
-- [Stripe plugin](/guides/embed/stripe/) — metadata keys, `priceIdToPlan`, lifecycle mapping.
-- [Admin API](/guides/embed/admin/) — force overrides with expiry/reason, subject view.
-- [Lazy creation](/guides/embed/lazy-create/) — opt-in `lazyCreate` semantics.
+- [Stripe plugin](/guides/embed/stripe) — metadata keys, `priceIdToPlan`, lifecycle mapping.
+- [Admin API](/guides/embed/admin) — force overrides with expiry/reason, subject view.
+- [Lazy creation](/guides/embed/lazy-create) — opt-in `lazyCreate` semantics.
 
-Concepts behind these steps: [Subjects and aliases](/concepts/subjects/) ·
-[Tokens](/concepts/tokens/) · normative detail in
+Concepts behind these steps: [Subjects and aliases](/concepts/subjects) ·
+[Tokens](/concepts/tokens) · normative detail in
 [API_CONTRACT.md](https://github.com/sudoR3D/kyoka/blob/main/API_CONTRACT.md).

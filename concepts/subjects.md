@@ -55,7 +55,7 @@ await entitlements.api.check({ subject: "sub_01HZX…", feature: "export.csv" })
   write fails with `409 alias_conflict` before anything changes. The same
   error fires when you try to link an alias that already belongs to
   another subject (for example via a billing event carrying a `subjectId`
-  plus someone else's alias). See [Errors and reasons](/reference/errors-and-reasons/).
+  plus someone else's alias). See [Errors and reasons](/reference/errors-and-reasons).
 - Bare-string lookup matches by *value* across kinds, so keep alias values
   unique in practice even though uniqueness is per `(kind, value)`.
 
@@ -64,7 +64,7 @@ await entitlements.api.check({ subject: "sub_01HZX…", feature: "export.csv" })
 1. Your app signs a user in and calls
    `subjects.ensure({ aliases: [{ kind: "auth", value: saasUserId }] })`
    (or lets a `check` create the subject — see
-   [lazy creation](/guides/embed/lazy-create/)). The subject starts
+   [lazy creation](/guides/embed/lazy-create)). The subject starts
    on the default plan.
 2. At checkout, you put the **same** `saasUserId` in the payment
    provider's metadata — or, if you already have it, the existing `sub_…`
@@ -81,7 +81,7 @@ A subject row holds: the `sub_…` id, its current **plan slug**, billing
 **status**, and the period/grace/trial timestamps that status depends on.
 Per-feature exceptions are *not* stored on the subject row — they are
 direct and force rules, covered in
-[Rules, status, and caps](/concepts/rules-and-status/). Your app's profile data
+[Rules, status, and caps](/concepts/rules-and-status). Your app's profile data
 (name, email, roles) stays in your app's database; Kyoka never needs it.
 
 Normative detail: [DOMAIN.md](https://github.com/sudoR3D/kyoka/blob/main/DOMAIN.md)
@@ -105,4 +105,4 @@ const again = await entitlements.api.subjects.ensure({
 // { subjectId: "sub_…", created: false }
 ```
 
-Next: [Plans and the feature catalog](/concepts/plans-and-features/).
+Next: [Plans and the feature catalog](/concepts/plans-and-features).

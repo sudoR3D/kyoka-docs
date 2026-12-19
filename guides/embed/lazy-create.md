@@ -62,5 +62,5 @@ await entitlements.api.check({
   reserve `lazyCreate` for "check first, ask questions later" surfaces.
 
 Subjects and aliases background:
-[Subjects and aliases](/concepts/subjects/). Error codes:
-[Errors and reasons](/reference/errors-and-reasons/).
+[Subjects and aliases](/concepts/subjects). Error codes:
+[Errors and reasons](/reference/errors-and-reasons).

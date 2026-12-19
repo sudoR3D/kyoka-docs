@@ -72,7 +72,7 @@ already pointing at a vanished plan slug only denies at judgment time
 Judgment order reminder: `force → direct → effective plan → deny`.
 A force/direct rule decides entirely, so `unknown_plan:<slug>` never
 appears when an explicit rule above the plan step exists — see
-[Rules, status, and caps](/concepts/rules-and-status/).
+[Rules, status, and caps](/concepts/rules-and-status).
 
 ## Changelog pointer
 

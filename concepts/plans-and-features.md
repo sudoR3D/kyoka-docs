@@ -45,7 +45,7 @@ Notes that matter:
   rule value — use `true` or `{ limit: null }` for unlimited.
 - Highest present rule wins *entirely* — there is no merging of `enabled`
   from one layer with `limit` from another. See
-  [Rules, status, and caps](/concepts/rules-and-status/).
+  [Rules, status, and caps](/concepts/rules-and-status).
 
 ## Plans
 
@@ -152,7 +152,7 @@ Normative detail: [SCHEMA.md](https://github.com/sudoR3D/kyoka/blob/main/SCHEMA.
 ## Try it
 
 Database mode, seed-first (full guide:
-[Plans and catalog seeding](/guides/embed/plans-and-catalog/)):
+[Plans and catalog seeding](/guides/embed/plans-and-catalog)):
 
 ```ts
 await entitlements.api.features.seed([

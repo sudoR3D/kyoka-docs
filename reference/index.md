@@ -15,13 +15,13 @@ page here and a contract disagree, the contract wins.
 
 ## Pages
 
-- [HTTP API](/reference/http-api/) — route table for `check`, `subjects`,
+- [HTTP API](/reference/http-api) — route table for `check`, `subjects`,
   `events`, `admin`, `features`, JWKS, and plugin webhooks under your
   mount base path.
-- [In-process API](/reference/in-process-api/) — `kyoka()` options, the
+- [In-process API](/reference/in-process-api) — `kyoka()` options, the
   `api.*` surface, token helpers, and the `@kyoka-js/client`
   HTTP client.
-- [Errors and reasons](/reference/errors-and-reasons/) — error codes
+- [Errors and reasons](/reference/errors-and-reasons) — error codes
   (`subject_not_found`, `invalid_input`, `alias_conflict`,
   `plans_not_configured`, …) and every `check` `reason` value.
 
@@ -56,5 +56,5 @@ reset described in the OSS repo's
   former override table; migration `002_subject_rules` backfills the
   catalog and normalizes stored rules.
 
-See [Errors and reasons](/reference/errors-and-reasons/) for the 0.3.0 error
+See [Errors and reasons](/reference/errors-and-reasons) for the 0.3.0 error
 and reason vocabularies.

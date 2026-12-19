@@ -61,7 +61,7 @@ Date fields follow the same rule, with one explicit twist: sending
 `null` **clears** the stored date, omitting the key **keeps** it. Sending
 `{ status: "grace", graceEndsAt: null }` therefore means "in grace, with
 no grace end date" — which judgment treats as still entitled (see
-[Rules, status, and caps](/concepts/rules-and-status/)).
+[Rules, status, and caps](/concepts/rules-and-status)).
 
 Targeting a subject:
 
@@ -135,7 +135,7 @@ Events are validated *before* anything applies:
   that isn't an active catalog feature → `400 invalid_input`. In config
   mode the catalog derives from your plan keys, so the check still
   applies. Seeding order matters in database mode — see
-  [Plans and catalog seeding](/guides/embed/plans-and-catalog/).
+  [Plans and catalog seeding](/guides/embed/plans-and-catalog).
 - `unsetFeatures` keys must exist in the catalog (any lifecycle) →
   otherwise `400 invalid_input`.
 - An alias already owned by another subject → `409 alias_conflict`,
@@ -160,6 +160,6 @@ curl -s http://localhost:8787/api/kyoka/v1/events \
 ```
 
 Error codes for every failure above are tabulated in
-[Errors and reasons](/reference/errors-and-reasons/). For
-provider-shaped ingress (Stripe), use the [Stripe plugin](/guides/embed/stripe/)
+[Errors and reasons](/reference/errors-and-reasons). For
+provider-shaped ingress (Stripe), use the [Stripe plugin](/guides/embed/stripe)
 instead of hand-mapping events.

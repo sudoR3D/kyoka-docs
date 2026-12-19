@@ -19,7 +19,7 @@ contract: [API_CONTRACT.md](https://github.com/sudoR3D/kyoka/blob/main/API_CONTR
 |---------------------------------------|------------------------------------------------------------------------------|----------------------------|
 | `POST /v1/check` (also `POST /check`) | `{ subject, feature, used?, lazyCreate? }` — `subject` is any alias value or a `sub_…` id | `200` `CheckResult` (includes signed `token` when keys configured) |
 | `POST /v1/subjects` (also `POST /subjects`) | `{ aliases: [{ kind, value }] }`                                       | `200 { subjectId, created }` |
-| `POST /v1/events` (also `POST /events`)     | Billing event — see [Billing events](/guides/embed/billing-events/) | `200 { applied, duplicate, subjectId, created }` |
+| `POST /v1/events` (also `POST /events`)     | Billing event — see [Billing events](/guides/embed/billing-events) | `200 { applied, duplicate, subjectId, created }` |
 | `GET /v1/jwks` (also `/jwks`, `/.well-known/jwks.json`) | Public JWKS document                                | `200 { keys: […] }`, or `503 jwks_not_configured` |
 
 `POST /v1/check` errors: `404 subject_not_found` (unknown subject
@@ -82,7 +82,7 @@ registers:
 |----------------------------|--------------------------------------------------------------|----------|
 | `POST /webhooks/stripe`    | Raw Stripe body + `Stripe-Signature` header; signature verified by the plugin | `200 { received, type, applied, duplicate, subjectId, created }`, ignored events `{ received: true, ignored: true, type }`; `400 missing_signature` / `400 invalid_signature` |
 
-See the [Stripe guide](/guides/embed/stripe/) for the lifecycle
+See the [Stripe guide](/guides/embed/stripe) for the lifecycle
 mapping behind this route.
 
 ## Anything else
@@ -91,4 +91,4 @@ Unmatched paths return `404 { "error": "not_found", "path": "…" }`.
 Error body shapes vary slightly by route family (`{ error }` alone for
 some, `{ error, message }` for others) — rely on `error` code + HTTP
 status, not on presence of `message`. Full vocabulary:
-[Errors and reasons](/reference/errors-and-reasons/).
+[Errors and reasons](/reference/errors-and-reasons).

@@ -39,7 +39,7 @@ unlimited; a force deny blocks even unlimited plan access. There is no
 field-by-field merging across layers.
 
 Each layer reports a machine-readable `reason` in the result (full table
-in [Errors and reasons](/reference/errors-and-reasons/)):
+in [Errors and reasons](/reference/errors-and-reasons)):
 
 - allow via force/direct: `"force"` / `"direct"`
 - deny via force/direct: `"force:disabled"` / `"direct:disabled"`
@@ -131,7 +131,7 @@ record are applied **atomically in one transaction**: replaying an event
 is a safe no-op returning `{ applied: false, duplicate: true,
 created: false }`, even if the replay carries a different payload. The
 key is scoped by `(tenant, source, idempotencyKey)` — see the
-[billing events guide](/guides/embed/billing-events/).
+[billing events guide](/guides/embed/billing-events).
 
 ## Try it
 
@@ -167,4 +167,4 @@ The same judgment powers the admin subject view: `subjects.get` returns
 the stored `rules` plus a computed `effective` list (one entry per plan
 feature, rule, and non-removed catalog key) showing each feature's
 winning `source` (`force` | `direct` | `plan` | `none`) and `reason`.
-See the [admin guide](/guides/embed/admin/).
+See the [admin guide](/guides/embed/admin).

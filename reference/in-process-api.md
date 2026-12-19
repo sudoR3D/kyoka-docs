@@ -34,8 +34,8 @@ config mode has no `plans`. The instance exposes three things:
 
 | Call | Signature | Notes |
 |------|-----------|-------|
-| `api.check` | `({ subject, feature, used?, lazyCreate? }) → CheckResult` | Subject is any alias value or `sub_…`; see [lazy creation](/guides/embed/lazy-create/) |
-| `api.applyBillingEvent` | `(BillingEventInput) → { applied, duplicate, subjectId, created }` | Partial + idempotent; see [billing events](/guides/embed/billing-events/) |
+| `api.check` | `({ subject, feature, used?, lazyCreate? }) → CheckResult` | Subject is any alias value or `sub_…`; see [lazy creation](/guides/embed/lazy-create) |
+| `api.applyBillingEvent` | `(BillingEventInput) → { applied, duplicate, subjectId, created }` | Partial + idempotent; see [billing events](/guides/embed/billing-events) |
 | `api.plans.list` | `() → PlanRecord[]` | Database mode only; rejects in config mode |
 | `api.plans.get` | `(slug) → PlanRecord \| null` | Database mode only |
 | `api.plans.upsert` | `({ slug, features }) → PlanRecord` | Database mode only; strict catalog; features normalized on write |
@@ -55,7 +55,7 @@ Key result shapes: `CheckResult` is
 `{ allowed, feature, subject, subjectId, plan, status, limit, used?, reason, token?, expiresAt? }`
 where `plan` is the subject's *stored* slug and `reason` names the
 effective plan actually consulted (see
-[Rules, status, and caps](/concepts/rules-and-status/)).
+[Rules, status, and caps](/concepts/rules-and-status)).
 `BillingEventInput` fields are all optional except `idempotencyKey`
 plus (`subjectId` XOR at-least-one-alias).
 
@@ -75,7 +75,7 @@ Claims: `{ sub, feature, allowed, plan, reason, limit?, iss, iat, exp }`
 with `alg: ES256` and `kid` header (default `kyoka-1`). If `issuer` or
 `privateKey` is unset, `check` omits `token`/`expiresAt` entirely and
 `verify` is simply unused — see
-[Tokens](/concepts/tokens/).
+[Tokens](/concepts/tokens).
 
 ## Mounting the handler
 

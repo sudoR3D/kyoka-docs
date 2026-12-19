@@ -118,7 +118,7 @@ Subscription states map as follows (from the plugin's mapper):
 | other states              | `active` (mapper fallback)                |
 
 Remember status only *selects* the effective plan
-([Rules, status, and caps](/concepts/rules-and-status/)): a
+([Rules, status, and caps](/concepts/rules-and-status)): a
 `grace` subject with a future `graceEndsAt` is still judged against its
 paid plan, and `past_due` subjects fall back to the default plan unless
 a direct/force rule applies. A `checkout.session.completed` event only
